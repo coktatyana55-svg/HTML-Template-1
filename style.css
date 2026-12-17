@@ -1,8 +1,7 @@
 :root {
     --dark: #2f313e;
     --blue: #2cabe2;
-    --gap-x: clamp(0px, (100vw - 50px) / 6, 20px);
-    --gap-y: clamp(0px, (100dvh - 74px) / 5, 20px);
+    --gap: 20px;
 }
 
 body {
@@ -11,7 +10,7 @@ body {
     height: 100dvh;
     display: grid;
     grid-template-columns: 50px minmax(0, 1fr);
-    grid-template-rows: 50px 24px minmax(0, 1fr);
+    grid-template-rows: 50px 13px minmax(0, 1fr);
     overflow: hidden;
     background: #3c4451;
 }
@@ -36,21 +35,22 @@ main,
 .stack,
 .bottom {
     display: grid;
-    gap: var(--gap-y) var(--gap-x);
+    gap: var(--gap);
     min-width: 0;
     min-height: 0;
 }
 
 main {
-    padding: var(--gap-y) var(--gap-x) 0;
-    grid-template-rows: 22fr 58fr 20fr;
+    padding: var(--gap) var(--gap) 0;
+    grid-template-rows: 122fr 322fr 108fr;
 }
 
 .top {
     grid-template-columns: repeat(4, 1fr);
 }
 
-.middle {
+.middle,
+.bottom {
     grid-template-columns: 33fr 19fr 26fr;
 }
 
@@ -64,6 +64,6 @@ main {
     background: var(--dark);
 }
 
-.bottom {
-    grid-template-columns: 33fr 47fr;
+.bottom > div:last-child {
+    grid-column: span 2;
 }
